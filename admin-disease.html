@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Disease Management</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/admin.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="images/logo.png">
+      <div>
+        <h2>LeafWise</h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a href="admin-users.html"><i data-lucide="users"></i> User Management</a>
+      <a href="admin-disease.html" class="active"><i data-lucide="bug"></i> Disease Management</a>
+      <a href="admin-recommendation.html"><i data-lucide="clipboard-check"></i> Recommendation</a>
+      <a href="admin-report.html"><i data-lucide="file-text"></i> Report Export</a>
+    </nav>
+
+    <div class="bottom-menu">
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#" onclick="logout()"><i data-lucide="log-out"></i> Logout</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="page-title">
+      <h1>Disease Management</h1>
+      <p>Add, update, and remove disease records used by the system.</p>
+    </div>
+
+    <section class="card admin-form disease-form">
+      <input id="diseaseName" placeholder="Disease name">
+      <input id="plantName" placeholder="Plant type">
+      <select id="severityLevel">
+        <option>Low</option>
+        <option>Moderate</option>
+        <option>High</option>
+        <option>None</option>
+      </select>
+      <button class="btn btn-primary" id="addDiseaseBtn">Add Disease</button>
+    </section>
+
+    <section class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Disease</th>
+            <th>Plant</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="diseaseTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/admin-disease.js"></script>
+</body>
+</html>

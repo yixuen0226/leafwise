@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeafWise Upload</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/upload.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <img src="images/logo.png" alt="LeafWise Logo">
+      <div>
+        <h2>LeafWise</h2>
+        <p>AI Plant Disease Diagnosis</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="upload.html" class="active"><i data-lucide="upload"></i> New Diagnosis</a>
+      <a href="history.html"><i data-lucide="clock"></i> Upload History</a>
+      <a href="#"><i data-lucide="sprout"></i> My Plants</a>
+
+      <p class="nav-label">ANALYTICS</p>
+
+      <a href="dashboard.html">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Dashboard</span>
+</a>
+
+<a href="#">
+  <i data-lucide="trending-up"></i>
+  <span>Disease Trends</span>
+</a>
+
+<a href="loss-monitoring.html">
+  <i data-lucide="circle-dollar-sign"></i>
+  <span>Loss Monitoring</span>
+</a>
+
+<a href="admin-report.html">
+  <i data-lucide="file-text"></i>
+  <span>Reports</span>
+</a>
+      <p class="nav-label">MANAGEMENT</p>
+      <a href="profile.html"><i data-lucide="user"></i> My Profile</a>
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#"><i data-lucide="help-circle"></i> Help & Support</a>
+    </nav>
+
+    <div class="help-box">
+      <b>Need Help?</b>
+      <p>Our support team is ready to help you.</p>
+      <button type="button">Contact Support</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="top-header">
+      <div class="page-title">
+        <h1><i data-lucide="leaf"></i> New Diagnosis</h1>
+      </div>
+
+      <div class="top-user">
+        <i data-lucide="bell"></i>
+        <span class="notify">3</span>
+        <div class="avatar">👨🏽‍🌾</div>
+        <div>
+          <b>Farmer User</b>
+          <p>Premium Member</p>
+        </div>
+        <i data-lucide="chevron-down"></i>
+      </div>
+    </header>
+
+    <div class="progress-line">
+      <div class="progress-item active"><span>1</span><p>Upload</p></div>
+      <div class="progress-item"><span>2</span><p>AI Analysis</p></div>
+      <div class="progress-item"><span>3</span><p>Disease Detection</p></div>
+      <div class="progress-item"><span>4</span><p>Recommendation</p></div>
+      <div class="progress-item"><span>5</span><p>Report</p></div>
+    </div>
+
+    <section class="upload-layout">
+
+      <div class="main-upload-card">
+        <h2>Upload Plant Leaf Images</h2>
+        <p>Choose one of the upload options below to get started.</p>
+
+        <div class="upload-options">
+          <button class="option active" data-type="single" type="button">
+            <i data-lucide="image"></i>
+            <b>Single Image</b>
+            <small>Upload one image</small>
+          </button>
+
+          <button class="option" data-type="multiple" type="button">
+            <i data-lucide="images"></i>
+            <b>Multiple Images</b>
+            <small>Upload multiple images</small>
+          </button>
+
+          <button class="option" data-type="zip" type="button">
+            <i data-lucide="file-archive"></i>
+            <b>Batch Upload (ZIP)</b>
+            <small>Upload images in ZIP file</small>
+          </button>
+
+          <button class="option" data-type="camera" type="button">
+            <i data-lucide="camera"></i>
+            <b>Camera Capture</b>
+            <small>Take a photo</small>
+          </button>
+
+          <button class="option" data-type="gallery" type="button">
+            <i data-lucide="image-plus"></i>
+            <b>Gallery Selection</b>
+            <small>Choose from gallery</small>
+          </button>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <img src="images/default-leaf.png" id="defaultLeaf" alt="Leaf upload placeholder">
+          <i data-lucide="cloud-upload" class="upload-icon"></i>
+
+          <h3>Drag & Drop Leaf Images Here</h3>
+          <p>or choose an upload option below</p>
+
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          <input type="file" id="singleInput" accept="image/*" hidden>
+          <input type="file" id="zipInput" accept=".zip" hidden>
+
+          <button class="btn btn-primary" id="chooseBtn" type="button">
+            Choose Images
+          </button>
+        </div>
+
+        <div class="upload-title-row">
+          <h3>Uploaded Images (<span id="imageCount">0</span>/20)</h3>
+          <small>Click × to remove images</small>
+        </div>
+
+        <div class="preview-area" id="previewArea">
+          <div class="empty-upload" id="emptyUpload">
+            <i data-lucide="image-plus"></i>
+            <p>No images uploaded yet</p>
+          </div>
+        </div>
+
+        <div class="tip-bar">
+          <i data-lucide="info"></i>
+          Tip: Upload clear, focused images of plant leaves with visible symptoms for the best results.
+        </div>
+
+        <div class="upload-actions">
+          <button class="btn btn-outline" id="clearBtn" type="button">Clear All</button>
+          <button class="btn btn-primary" id="analyseBtn" type="button">Start AI Analysis</button>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="panel-card">
+          <h3><i data-lucide="clipboard-list"></i> Upload Requirements</h3>
+
+          <div class="require-item">
+            <i data-lucide="file-image"></i>
+            <div>
+              <b>File Types</b>
+              <p>JPG, JPEG, PNG, WebP</p>
+            </div>
+          </div>
+
+          <div class="require-item">
+            <i data-lucide="upload"></i>
+            <div>
+              <b>File Size</b>
+              <p>Maximum 5 MB per image</p>
+            </div>
+          </div>
+
+          <div class="require-item">
+            <i data-lucide="maximize"></i>
+            <div>
+              <b>Minimum Resolution</b>
+              <p>250 × 250 pixels</p>
+            </div>
+          </div>
+
+          <div class="require-item">
+            <i data-lucide="image"></i>
+            <div>
+              <b>Image Quality</b>
+              <p>Clear, well-lit, and focused</p>
+            </div>
+          </div>
+
+          <div class="require-item">
+            <i data-lucide="leaf"></i>
+            <div>
+              <b>Leaf Visibility</b>
+              <p>Ensure disease symptoms are visible</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="orange"><i data-lucide="lightbulb"></i> Tips for Best Results</h3>
+
+          <ul class="tips-list">
+            <li>Use natural daylight</li>
+            <li>Focus on affected areas</li>
+            <li>Avoid blurry images</li>
+            <li>Include the entire leaf</li>
+            <li>Avoid strong shadows</li>
+            <li>Use a plain background when possible</li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+
+    <section class="business-box">
+      <h3>LeafWise Business Solution</h3>
+
+      <div class="business-grid">
+        <div><i data-lucide="brain"></i><b>Faster Disease Diagnosis</b><p>Instant AI-powered detection for quick intervention.</p></div>
+        <div><i data-lucide="globe"></i><b>Anywhere, Anytime Access</b><p>Web-based platform accessible on any device.</p></div>
+        <div><i data-lucide="spray-can"></i><b>Actionable Treatment Guidance</b><p>Recommended treatments and prevention actions.</p></div>
+        <div><i data-lucide="bar-chart-3"></i><b>Easy-to-Understand Insights</b><p>View trends through BI dashboards.</p></div>
+        <div><i data-lucide="shield-check"></i><b>Reduced Crop Losses</b><p>Early intervention improves crop health.</p></div>
+        <div><i data-lucide="brain-circuit"></i><b>Improved Decision Making</b><p>Data-driven insights for smarter farm management.</p></div>
+      </div>
+    </section>
+
+    <footer class="secure-footer">
+      <span><i data-lucide="shield-check"></i> Your data is secure with us. We do not share your data with third parties.</span>
+      <b><i data-lucide="lock"></i> Secure & Private</b>
+    </footer>
+
+  </main>
+</div>
+
+<div class="camera-modal" id="cameraModal">
+  <div class="camera-box">
+    <h2>Camera Capture</h2>
+
+    <video id="cameraVideo" autoplay playsinline></video>
+    <canvas id="cameraCanvas" hidden></canvas>
+
+    <div class="camera-actions">
+      <button class="btn btn-outline" id="closeCameraBtn" type="button">Close</button>
+      <button class="btn btn-primary" id="captureBtn" type="button">Capture Photo</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>

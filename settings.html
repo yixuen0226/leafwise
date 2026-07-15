@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeafWise Settings</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/settings.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="images/logo.png">
+      <div>
+        <h2>LeafWise</h2>
+        <p>Plant Disease Detection</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="upload.html"><i data-lucide="upload"></i> New Diagnosis</a>
+      <a href="history.html"><i data-lucide="history"></i> History</a>
+      <a href="monitoring.html"><i data-lucide="activity"></i> Monitoring</a>
+      <a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a href="profile.html"><i data-lucide="user"></i> Profile</a>
+    </nav>
+
+    <div class="bottom-menu">
+      <a href="settings.html" class="active"><i data-lucide="settings"></i> Settings</a>
+      <a href="#" onclick="logout()"><i data-lucide="log-out"></i> Logout</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="page-title">
+      <h1>Settings</h1>
+      <p>Manage system preferences and stored data.</p>
+    </div>
+
+    <section class="settings-grid">
+
+      <div class="card setting-card">
+        <div>
+          <h2>Dark Mode</h2>
+          <p>Switch between light and dark interface.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="darkToggle">
+          <span></span>
+        </label>
+      </div>
+
+      <div class="card setting-card">
+        <div>
+          <h2>Notifications</h2>
+          <p>Enable treatment reminder notifications.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="notifyToggle">
+          <span></span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Language</h2>
+
+        <select id="languageSelect">
+          <option value="English">English</option>
+          <option value="Malay">Malay</option>
+          <option value="Chinese">Chinese</option>
+        </select>
+      </div>
+
+      <div class="card danger-zone">
+        <h2>Data Management</h2>
+
+        <button class="danger-btn" id="clearHistory">
+          Clear Prediction History
+        </button>
+
+        <button class="danger-btn" id="clearUploads">
+          Clear Current Uploads
+        </button>
+
+        <button class="danger-btn" id="resetApp">
+          Reset Application
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+</div>
+
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

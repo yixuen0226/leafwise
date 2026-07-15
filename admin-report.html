@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Export</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/admin.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="images/logo.png">
+      <div>
+        <h2>LeafWise</h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a href="admin-users.html"><i data-lucide="users"></i> User Management</a>
+      <a href="admin-disease.html"><i data-lucide="bug"></i> Disease Management</a>
+      <a href="admin-recommendation.html"><i data-lucide="clipboard-check"></i> Recommendation</a>
+      <a href="admin-report.html" class="active"><i data-lucide="file-text"></i> Report Export</a>
+    </nav>
+
+    <div class="bottom-menu">
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#" onclick="logout()"><i data-lucide="log-out"></i> Logout</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <div class="page-title">
+      <h1>Report Export</h1>
+      <p>Generate and download diagnosis records.</p>
+    </div>
+
+    <section class="report-grid">
+
+      <div class="card report-card">
+        <i data-lucide="file-text"></i>
+        <h2>TXT Report</h2>
+        <p>Export prediction history as readable text file.</p>
+        <button class="btn btn-primary" id="exportTxt">Export TXT</button>
+      </div>
+
+      <div class="card report-card">
+        <i data-lucide="table"></i>
+        <h2>CSV Report</h2>
+        <p>Export diagnosis data for Excel or spreadsheet use.</p>
+        <button class="btn btn-primary" id="exportCsv">Export CSV</button>
+      </div>
+
+      <div class="card report-card">
+        <i data-lucide="printer"></i>
+        <h2>Print Report</h2>
+        <p>Open browser print view for report submission.</p>
+        <button class="btn btn-primary" id="printReport">Print</button>
+      </div>
+
+      <div class="card report-card">
+        <i data-lucide="file-down"></i>
+        <h2>PDF Report</h2>
+        <p>Export diagnosis history as PDF.</p>
+        <button class="btn btn-primary" id="exportPdf">Export PDF</button>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Report Preview</h2>
+      <pre id="reportPreview"></pre>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/admin-report.js"></script>
+</body>
+</html>

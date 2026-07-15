@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeafWise Analysis</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/analysis.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <img src="images/logo.png" alt="LeafWise Logo">
+      <div>
+        <h2>LeafWise</h2>
+        <p>AI Plant Disease Diagnosis</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="upload.html"><i data-lucide="upload"></i> New Diagnosis</a>
+      <a href="history.html"><i data-lucide="history"></i> Upload History</a>
+      <a href="#"><i data-lucide="sprout"></i> My Plants</a>
+
+      <p class="nav-label">ANALYTICS</p>
+      <a href="dashboard.html"><i data-lucide="bar-chart-3"></i> Dashboard</a>
+      <a href="#"><i data-lucide="trending-up"></i> Disease Trends</a>
+      <a href="admin-report.html"><i data-lucide="file-text"></i> Reports</a>
+
+      <p class="nav-label">MANAGEMENT</p>
+      <a href="profile.html"><i data-lucide="user"></i> My Profile</a>
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#"><i data-lucide="help-circle"></i> Help & Support</a>
+    </nav>
+
+    <div class="help-box">
+      <b>Need Help?</b>
+      <p>Our support team is ready to help you.</p>
+      <button type="button">Contact Support</button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <header class="top-header">
+      <div class="page-title">
+        <h1><i data-lucide="leaf"></i> New Diagnosis</h1>
+      </div>
+
+      <div class="top-user">
+        <i data-lucide="bell"></i>
+        <span class="notify">3</span>
+        <div class="avatar">👨🏽‍🌾</div>
+        <div>
+          <b>Farmer User</b>
+          <p>Premium Member</p>
+        </div>
+        <i data-lucide="chevron-down"></i>
+      </div>
+    </header>
+
+    <div class="progress-line">
+      <div class="progress-item done"><span>✓</span><p>Upload</p></div>
+      <div class="progress-item done"><span>✓</span><p>AI Analysis</p></div>
+      <div class="progress-item active"><span>3</span><p>Disease Detection</p></div>
+      <div class="progress-item"><span>4</span><p>Recommendation</p></div>
+      <div class="progress-item"><span>5</span><p>Report</p></div>
+    </div>
+
+    <section class="analysis-page">
+
+      <div class="upload-options-panel">
+        <h3>Upload Options</h3>
+
+        <button class="upload-option active" type="button">
+          <i data-lucide="image"></i>
+          <span>
+            <b>Single Image</b>
+            <small>Upload one leaf image</small>
+          </span>
+        </button>
+
+        <button class="upload-option" type="button">
+          <i data-lucide="images"></i>
+          <span>
+            <b>Multiple Images</b>
+            <small>Upload multiple images</small>
+          </span>
+        </button>
+
+        <button class="upload-option" type="button">
+          <i data-lucide="file-archive"></i>
+          <span>
+            <b>Batch Upload (ZIP)</b>
+            <small>Upload .zip file</small>
+          </span>
+        </button>
+
+        <button class="upload-option" type="button">
+          <i data-lucide="camera"></i>
+          <span>
+            <b>Capture Photo</b>
+            <small>Take photo with camera</small>
+          </span>
+        </button>
+
+        <button class="upload-option" type="button">
+          <i data-lucide="image-plus"></i>
+          <span>
+            <b>From Gallery</b>
+            <small>Select from gallery</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="analysis-main">
+
+        <div class="detected-card">
+          <h3>Detected Leaf Analysis</h3>
+
+          <div class="detected-layout">
+            <div class="main-leaf-box">
+              <img src="images/tomato_early_blight1.jpg" id="analysisImage" alt="Detected leaf image">
+
+              <div class="detect-box box-a">
+                <span>Leaf Spot</span>
+              </div>
+
+              <div class="detect-box box-b">
+                <span>Leaf Spot</span>
+              </div>
+
+              <div class="detect-box box-c">
+                <span>Leaf Spot</span>
+              </div>
+
+              <div class="affected-label">
+                4 Affected Areas Detected
+              </div>
+            </div>
+
+            <div class="side-thumbnails" id="thumbnailRow"></div>
+          </div>
+        </div>
+
+        <div class="summary-row">
+
+          <div class="summary-card">
+            <small>Detected Disease</small>
+            <h2 id="diseaseName">Early Blight</h2>
+            <p id="scientificName">(Alternaria solani)</p>
+          </div>
+
+          <div class="summary-card">
+            <small>Confidence Score</small>
+            <h2 id="confidenceScore">94.2%</h2>
+            <span class="confidence-badge">High</span>
+          </div>
+
+          <div class="summary-card">
+            <small>Severity Level</small>
+            <h2 id="severityLevel">Moderate</h2>
+            <div class="severity-dots">
+              <span></span>
+              <span></span>
+              <span class="active"></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <small>Detected Features</small>
+            <ul id="featureList">
+              <li>Leaf spots</li>
+              <li>Yellowing</li>
+              <li>Irregular shape</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="uploaded-strip">
+          <h3>Uploaded Images (<span id="uploadedCount">3</span>/10)</h3>
+          <div class="uploaded-images" id="uploadedImages"></div>
+        </div>
+
+      </div>
+
+      <aside class="analysis-right">
+
+        <div class="result-box">
+          <h3>Diagnosis Result</h3>
+
+          <div class="circle-score">
+            <div>
+              <h2 id="circleScore">94.2%</h2>
+              <p>High Confidence</p>
+            </div>
+          </div>
+
+          <div class="result-list">
+            <p><b>Disease</b> <span id="resultDisease">Early Blight</span></p>
+            <p><b>Confidence</b> <span id="resultConfidence">94.2%</span></p>
+            <p><b>Processed On</b> <span id="processedDate">May 21, 2024</span></p>
+          </div>
+        </div>
+
+        <div class="mini-panel">
+          <h3>Upload Requirements</h3>
+          <p>File Types: JPG, JPEG, PNG, WebP</p>
+          <p>Max File Size: Up to 5 MB per image</p>
+          <p>Minimum Size: 300 × 300 pixels</p>
+          <p>Image Quality: Clear, well-lit, in focus</p>
+        </div>
+
+        <div class="mini-panel">
+          <h3 class="orange">Tips for Best Results</h3>
+          <ul>
+            <li>Use natural daylight</li>
+            <li>Focus on affected area</li>
+            <li>Avoid blurry images</li>
+            <li>Include the entire leaf</li>
+            <li>Avoid strong shadows</li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <div class="button-row">
+      <button class="btn btn-outline" type="button" onclick="window.location.href='upload.html'">
+        Back
+      </button>
+
+      <button class="btn btn-primary" type="button" onclick="window.location.href='recommendation.html'">
+        View Recommendation
+      </button>
+    </div>
+
+    <section class="business-box">
+      <div class="business-grid">
+        <div><i data-lucide="timer"></i><b>Faster Diagnosis</b><p>AI-powered accuracy</p></div>
+        <div><i data-lucide="globe"></i><b>Anywhere Access</b><p>Use on any device</p></div>
+        <div><i data-lucide="spray-can"></i><b>Actionable Guidance</b><p>Easy to follow steps</p></div>
+        <div><i data-lucide="bar-chart-3"></i><b>Smart Insights</b><p>Data-driven recommendations</p></div>
+        <div><i data-lucide="shield-check"></i><b>Reduced Losses</b><p>Save time and money</p></div>
+        <div><i data-lucide="brain-circuit"></i><b>Better Decisions</b><p>Healthier crops</p></div>
+      </div>
+    </section>
+
+    <footer class="secure-footer">
+      <span><i data-lucide="shield-check"></i> Your data is secure with us. We do not share your data with third parties.</span>
+      <b><i data-lucide="lock"></i> Secure & Private</b>
+    </footer>
+
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/analysis.js"></script>
+</body>
+</html>

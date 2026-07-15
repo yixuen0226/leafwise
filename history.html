@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeafWise Monitoring</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/monitoring.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <img src="images/logo.png" alt="LeafWise Logo">
+      <div>
+        <h2>LeafWise</h2>
+        <p>AI Plant Disease Diagnosis</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="upload.html" class="active"><i data-lucide="plus-circle"></i> New Diagnosis</a>
+      <a href="history.html"><i data-lucide="clock"></i> Upload History</a>
+      <a href="#"><i data-lucide="sprout"></i> My Plants</a>
+
+      <p class="nav-label">ANALYTICS</p>
+      <a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a href="#"><i data-lucide="trending-up"></i> Disease Trends</a>
+      <a href="admin-report.html"><i data-lucide="file-text"></i> Reports</a>
+
+      <p class="nav-label">MANAGEMENT</p>
+      <a href="profile.html"><i data-lucide="user"></i> My Profile</a>
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#"><i data-lucide="help-circle"></i> Help & Support</a>
+    </nav>
+
+    <div class="help-box">
+      <b>Need Help?</b>
+      <p>Our support team is ready to help you.</p>
+      <button type="button">Contact Support</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="top-header">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="top-user">
+        <i data-lucide="bell"></i>
+        <span class="notify">3</span>
+        <i data-lucide="circle-help"></i>
+        <div class="avatar">👨🏽‍🌾</div>
+        <div>
+          <b>Farmer User</b>
+          <p>Premium Member</p>
+        </div>
+        <i data-lucide="chevron-down"></i>
+      </div>
+    </header>
+
+    <div class="page-title">
+      <h1><i data-lucide="monitor-check"></i> Continuous Centralized Monitoring</h1>
+    </div>
+
+    <div class="progress-line">
+      <div class="progress-item done"><span>✓</span><p>Upload</p></div>
+      <div class="progress-item done"><span>✓</span><p>AI Analysis</p></div>
+      <div class="progress-item done"><span>✓</span><p>Disease Detection</p></div>
+      <div class="progress-item done"><span>✓</span><p>Recommendation</p></div>
+      <div class="progress-item active"><span>5</span><p>Report / Monitoring</p></div>
+    </div>
+
+    <section class="monitor-flow">
+
+      <div class="flow-card">
+        <div class="flow-title"><span>1</span> Uploaded</div>
+
+        <div class="leaf-card">
+          <h4>Leaf Image</h4>
+          <img id="monitorImage" src="images/tomato_early_blight1.jpg" alt="Leaf image">
+          <p id="monitorFileName">tomato_leaf.jpg</p>
+          <small>245 KB</small>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-title"><span>2</span> Analyzing</div>
+
+        <div class="ai-circle">
+          <h2>100%</h2>
+          <p>Analysis complete</p>
+        </div>
+
+        <div class="features-box">
+          <b>Detected Features</b>
+          <p><i data-lucide="check-circle"></i> Leaf spots</p>
+        </div>
+      </div>
+
+      <div class="flow-card diagnosis-card">
+        <div class="flow-title warning"><span>3</span> Diagnosis</div>
+
+        <div class="diagnosis-content">
+          <small>Predicted Disease</small>
+          <h3 id="diseaseName">Early Blight</h3>
+          <p id="scientificName">(Alternaria solani)</p>
+
+          <div class="leaf-icon">
+            <i data-lucide="leaf"></i>
+          </div>
+
+          <small>Confidence Score</small>
+          <h2 id="confidenceScore">94.2%</h2>
+          <span>High Confidence</span>
+        </div>
+      </div>
+
+      <div class="flow-card treatment-wide">
+        <div class="flow-title treatment-title"><span>4</span> Treatment</div>
+
+        <div class="treatment-columns">
+          <div class="treatment-list">
+            <h4>In Progress<br><small>(3 of 5 completed)</small></h4>
+            <div class="mini-progress"><span style="width:60%"></span></div>
+
+            <ol>
+              <li>Remove affected leaves</li>
+              <li>Apply fungicide: Chlorothalonil or Mancozeb</li>
+              <li>Ensure proper spacing and airflow</li>
+              <li>Water in the morning and avoid wetting leaves</li>
+              <li>Monitor plant regularly</li>
+            </ol>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="treatment-list">
+            <h4>Monitoring<br><small>(3 of 5 completed)</small></h4>
+            <div class="mini-progress"><span style="width:60%"></span></div>
+
+            <ol>
+              <li>Remove affected leaves</li>
+              <li>Apply fungicide: Chlorothalonil only</li>
+              <li>Ensure proper airflow</li>
+              <li>Monitor plant regularly</li>
+              <li>Record observations</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-title"><span>5</span> Monitoring</div>
+
+        <div class="next-steps">
+          <h4>Next Steps</h4>
+          <p><i data-lucide="clock"></i> Monitor plant for 7 days</p>
+          <p><i data-lucide="search"></i> Check for new symptoms</p>
+          <p><i data-lucide="clipboard-list"></i> Follow treatment plan</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="digital-agronomist">
+      <div class="green-heading">
+        <i data-lucide="lightbulb"></i>
+        The platform acts as an always-on digital agronomist.
+      </div>
+
+      <div class="agronomist-content">
+        <p>
+          Analysis <b>#ANL-2025-00125</b> for a Tomato plant does not end at diagnosis.
+          The Kanban board tracks the <b>active treatment status (3 of 5 completed)</b>
+          and auto-generates specific next steps such as monitoring for 7 days,
+          checking for new symptoms, and ensuring follow-through.
+        </p>
+
+        <div class="monitor-illustration">
+          <i data-lucide="bar-chart-3"></i>
+          <i data-lucide="check-circle"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="business-box">
+      <div class="business-grid">
+        <div><i data-lucide="timer"></i><b>Real-time Tracking</b><p>Live status of treatments and plant health</p></div>
+        <div><i data-lucide="clipboard-check"></i><b>Auto Next Steps</b><p>AI-generated next actions for better outcomes</p></div>
+        <div><i data-lucide="file-text"></i><b>Centralized Records</b><p>All diagnosis and treatment logs in one place</p></div>
+        <div><i data-lucide="bar-chart-3"></i><b>Data-Driven Insights</b><p>Smarter decisions for healthier crops</p></div>
+        <div><i data-lucide="target"></i><b>Better Outcomes</b><p>Consistent follow-up for maximum yield</p></div>
+      </div>
+    </section>
+
+    <footer class="secure-footer">
+      <span><i data-lucide="shield-check"></i> Your data is secure with us. We do not share your data with third parties.</span>
+      <b><i data-lucide="lock"></i> Secure & Private</b>
+    </footer>
+
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/monitoring.js"></script>
+</body>
+</html>

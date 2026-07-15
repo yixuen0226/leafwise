@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recommendation Management</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/admin.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="images/logo.png">
+      <div>
+        <h2>LeafWise</h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a href="admin-users.html"><i data-lucide="users"></i> User Management</a>
+      <a href="admin-disease.html"><i data-lucide="bug"></i> Disease Management</a>
+      <a href="admin-recommendation.html" class="active"><i data-lucide="clipboard-check"></i> Recommendation</a>
+      <a href="admin-report.html"><i data-lucide="file-text"></i> Report Export</a>
+    </nav>
+
+    <div class="bottom-menu">
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#" onclick="logout()"><i data-lucide="log-out"></i> Logout</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <div class="page-title">
+      <h1>Recommendation Management</h1>
+      <p>Add, edit, approve, or remove treatment recommendations.</p>
+    </div>
+
+    <section class="card recommendation-form">
+      <input id="recDisease" placeholder="Disease name">
+
+      <textarea id="recTreatment" placeholder="Treatment recommendation"></textarea>
+
+      <textarea id="recPrevention" placeholder="Prevention / cultural practice"></textarea>
+
+      <textarea id="recEnvironment" placeholder="Environmental control"></textarea>
+
+      <button class="btn btn-primary" id="addRecommendationBtn">
+        Add Recommendation
+      </button>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Recommendation Records</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Disease</th>
+            <th>Treatment</th>
+            <th>Prevention</th>
+            <th>Environment</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="recommendationTable"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/admin-recommendation.js"></script>
+</body>
+</html>

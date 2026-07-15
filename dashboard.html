@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LeafWise Dashboard</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <img src="images/logo.png" alt="LeafWise Logo">
+      <div>
+        <h2>LeafWise</h2>
+        <p>Plant Disease Detection System</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="dashboard.html" class="active"><i data-lucide="home"></i> Dashboard</a>
+      <a href="upload.html"><i data-lucide="camera"></i> Upload Images</a>
+      <a href="#"><i data-lucide="leaf"></i> My Plants</a>
+      <a href="recommendation.html"><i data-lucide="badge-check"></i> Recommendations</a>
+      <a href="admin-report.html"><i data-lucide="bar-chart-3"></i> Reports</a>
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#"><i data-lucide="circle-help"></i> Help & Support</a>
+    </nav>
+
+    <div class="dashboard-user">
+      <div class="user-avatar">👨🏽‍🌾</div>
+      <div>
+        <b>John Farmer</b>
+        <span>Premium</span>
+      </div>
+      <p>john.farmer@email.com</p>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content dashboard-main">
+
+    <header class="dashboard-header">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div>
+          <h1>Multiple Images Dashboard</h1>
+          <p>Track and analyze all your uploaded plant images and AI predictions.</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="date-btn" type="button">
+          <i data-lucide="calendar-days"></i>
+          May 10 - May 16, 2025
+          <i data-lucide="chevron-down"></i>
+        </button>
+
+        <div class="bell-wrap">
+          <i data-lucide="bell"></i>
+          <span>3</span>
+        </div>
+
+        <div class="top-user">
+          <div class="avatar-img">👨🏽‍🌾</div>
+          <b>John Farmer</b>
+          <i data-lucide="chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i data-lucide="cloud-upload"></i></div>
+        <div>
+          <small>Total Uploads</small>
+          <h2 id="totalUploads">24</h2>
+          <p>↑ 20% vs last 7 days</p>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon red"><i data-lucide="leaf"></i></div>
+        <div>
+          <small>Diseased Plants</small>
+          <h2 id="diseasedPlants">16</h2>
+          <p>↑ 18% vs last 7 days</p>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i data-lucide="sprout"></i></div>
+        <div>
+          <small>Healthy Plants</small>
+          <h2 id="healthyPlants">8</h2>
+          <p>↑ 14% vs last 7 days</p>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon purple"><i data-lucide="chart-no-axes-combined"></i></div>
+        <div>
+          <small>Average Confidence</small>
+          <h2 id="avgConfidence">91%</h2>
+          <p>↑ 5% vs last 7 days</p>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon danger"><i data-lucide="triangle-alert"></i></div>
+        <div>
+          <small>High Severity Cases</small>
+          <h2 id="highSeverity">4</h2>
+          <p>↑ 33% vs last 7 days</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="top-dashboard-grid">
+      <div class="panel recent-panel">
+        <div class="panel-head">
+          <h3>Recent Uploads (AI Detection Results)</h3>
+          <a href="#">View All</a>
+        </div>
+        <div class="upload-carousel" id="recentUploads"></div>
+      </div>
+
+      <div class="panel chart-card">
+        <h3>Disease Distribution</h3>
+        <canvas id="diseaseChart"></canvas>
+        <a href="#">View Full Report <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="panel chart-card">
+        <h3>Severity Distribution</h3>
+        <canvas id="severityChart"></canvas>
+        <a href="#">View Full Report <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="panel chart-card">
+        <h3>Healthy vs Diseased</h3>
+        <canvas id="healthChart"></canvas>
+        <a href="#">View Full Report <i data-lucide="arrow-right"></i></a>
+      </div>
+    </section>
+
+    <section class="middle-grid">
+      <div class="panel line-panel">
+        <div class="panel-head">
+          <h3>Predictions Over Time</h3>
+          <select>
+            <option>Daily</option>
+            <option>Weekly</option>
+          </select>
+        </div>
+        <canvas id="trendChart"></canvas>
+      </div>
+
+      <div class="panel confidence-panel">
+        <h3>Confidence Score Distribution</h3>
+        <div class="confidence-layout">
+          <canvas id="confidenceChart"></canvas>
+          <div id="confidenceLegend"></div>
+        </div>
+      </div>
+
+      <div class="panel disease-bar-panel">
+        <h3>Top Detected Diseases</h3>
+        <div id="topDiseaseBars"></div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel history-panel">
+        <h3>Prediction History</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Plant</th>
+              <th>Prediction (Top 1)</th>
+              <th>Confidence</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Date & Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="predictionTable"></tbody>
+        </table>
+
+        <div class="pagination">
+          <span>Showing 1 to 8 of 24 results</span>
+          <div>
+            <button type="button">‹</button>
+            <button type="button" class="active-page">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+            <button type="button">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel high-panel">
+        <div class="panel-head">
+          <h3>Recent High Severity Cases</h3>
+          <a href="#">View All</a>
+        </div>
+        <div id="highCases"></div>
+      </div>
+
+      <div class="panel tips-panel">
+        <h3>Prevention Tips</h3>
+        <ul>
+          <li>Water early in the morning.</li>
+          <li>Use resistant plant varieties.</li>
+          <li>Maintain proper plant spacing.</li>
+          <li>Remove and destroy infected plant parts.</li>
+          <li>Monitor plants regularly.</li>
+          <li>Ensure good air circulation.</li>
+          <li>Avoid overhead watering.</li>
+        </ul>
+
+        <button class="tips-btn" type="button">
+          View All Tips <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

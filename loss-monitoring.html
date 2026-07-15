@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LeafWise Loss Monitoring</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/loss-monitoring.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- ======================================
+       SIDEBAR
+  ======================================= -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="logo-area">
+      <img src="images/logo.png" alt="LeafWise Logo">
+
+      <div>
+        <h2>LeafWise</h2>
+        <p>AI Plant Disease Diagnosis</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+
+      <a href="upload.html">
+        <i data-lucide="plus-circle"></i>
+        <span>New Diagnosis</span>
+      </a>
+
+      <a href="history.html">
+        <i data-lucide="clock"></i>
+        <span>Upload History</span>
+      </a>
+
+      <a href="#">
+        <i data-lucide="sprout"></i>
+        <span>My Plants</span>
+      </a>
+
+      <p class="nav-label">ANALYTICS</p>
+
+      <a href="dashboard.html">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="#">
+        <i data-lucide="trending-up"></i>
+        <span>Disease Trends</span>
+      </a>
+
+      <a href="loss-monitoring.html" class="active">
+        <i data-lucide="circle-dollar-sign"></i>
+        <span>Loss Monitoring</span>
+      </a>
+
+      <a href="admin-report.html">
+        <i data-lucide="file-text"></i>
+        <span>Reports</span>
+      </a>
+
+      <p class="nav-label">MANAGEMENT</p>
+
+      <a href="profile.html">
+        <i data-lucide="user"></i>
+        <span>My Profile</span>
+      </a>
+
+      <a href="settings.html">
+        <i data-lucide="settings"></i>
+        <span>Settings</span>
+      </a>
+
+      <a href="#">
+        <i data-lucide="circle-help"></i>
+        <span>Help & Support</span>
+      </a>
+
+    </nav>
+
+    <div class="help-box">
+      <b>Need Help?</b>
+      <p>Our support team is ready to help you.</p>
+
+      <button type="button">
+        Contact Support
+      </button>
+    </div>
+
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ======================================
+       MAIN PAGE
+  ======================================= -->
+
+  <main class="main-content loss-main">
+
+    <!-- Header -->
+
+    <header class="loss-header">
+
+      <div class="header-left">
+
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open sidebar"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div>
+          <h1>
+            <i data-lucide="circle-dollar-sign"></i>
+            Crop Loss Monitoring
+          </h1>
+
+          <p>
+            Monitor crop damage, treatment cost, revenue risk,
+            recovery progress, and losses prevented.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="header-right">
+
+        <button class="period-button" id="periodButton" type="button">
+          <i data-lucide="calendar-days"></i>
+          <span>Current Season</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+
+        <div class="notification-button">
+          <i data-lucide="bell"></i>
+          <span>3</span>
+        </div>
+
+        <div class="top-user">
+          <div class="avatar">YX</div>
+
+          <div>
+            <b>Yi Xuen</b>
+            <p>Farm Manager</p>
+          </div>
+
+          <i data-lucide="chevron-down"></i>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- ======================================
+         FILTER AND INPUT PANEL
+    ======================================= -->
+
+    <section class="loss-input-panel">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Loss Estimation Inputs</h2>
+          <p>
+            Enter crop and financial information to calculate estimated losses.
+          </p>
+        </div>
+
+        <button class="reset-button" id="resetInputsBtn" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          Reset
+        </button>
+      </div>
+
+      <div class="input-grid">
+
+        <div class="field-group">
+          <label for="cropType">Crop Type</label>
+
+          <select id="cropType">
+            <option value="Tomato">Tomato</option>
+            <option value="Potato">Potato</option>
+            <option value="Apple">Apple</option>
+            <option value="Corn">Corn</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="farmBatch">Plant Batch</label>
+
+          <input
+            type="text"
+            id="farmBatch"
+            value="Tomato Batch A01"
+            placeholder="Enter batch name"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="totalPlants">Total Plants</label>
+
+          <input
+            type="number"
+            id="totalPlants"
+            value="500"
+            min="1"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="affectedPercentage">Affected Plants (%)</label>
+
+          <input
+            type="number"
+            id="affectedPercentage"
+            value="25"
+            min="0"
+            max="100"
+            step="0.1"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="expectedYield">Expected Yield (kg)</label>
+
+          <input
+            type="number"
+            id="expectedYield"
+            value="1200"
+            min="0"
+            step="0.1"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="sellingPrice">Selling Price per kg (RM)</label>
+
+          <input
+            type="number"
+            id="sellingPrice"
+            value="6.50"
+            min="0"
+            step="0.01"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="treatmentCost">Treatment Cost (RM)</label>
+
+          <input
+            type="number"
+            id="treatmentCost"
+            value="620"
+            min="0"
+            step="0.01"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="currentAffectedPercentage">
+            Current Affected Area (%)
+          </label>
+
+          <input
+            type="number"
+            id="currentAffectedPercentage"
+            value="12"
+            min="0"
+            max="100"
+            step="0.1"
+          >
+        </div>
+
+      </div>
+
+      <div class="input-actions">
+
+        <button
+          class="btn btn-outline"
+          id="loadDiagnosisBtn"
+          type="button"
+        >
+          <i data-lucide="database"></i>
+          Load Latest Diagnosis
+        </button>
+
+        <button
+          class="btn btn-primary"
+          id="calculateLossBtn"
+          type="button"
+        >
+          <i data-lucide="calculator"></i>
+          Calculate Loss
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================
+         KPI CARDS
+    ======================================= -->
+
+    <section class="loss-kpi-grid">
+
+      <div class="loss-kpi-card">
+
+        <div class="loss-icon red">
+          <i data-lucide="sprout"></i>
+        </div>
+
+        <div>
+          <span>Affected Plants</span>
+          <h2 id="affectedPlantsKpi">125</h2>
+          <p id="affectedPlantPercentText">25% of total plants</p>
+        </div>
+
+      </div>
+
+      <div class="loss-kpi-card">
+
+        <div class="loss-icon orange">
+          <i data-lucide="wheat"></i>
+        </div>
+
+        <div>
+          <span>Estimated Yield Loss</span>
+          <h2 id="yieldLossKpi">300 kg</h2>
+          <p id="yieldLossPercentText">25% expected reduction</p>
+        </div>
+
+      </div>
+
+      <div class="loss-kpi-card">
+
+        <div class="loss-icon danger">
+          <i data-lucide="badge-dollar-sign"></i>
+        </div>
+
+        <div>
+          <span>Revenue at Risk</span>
+          <h2 id="revenueRiskKpi">RM 1,950.00</h2>
+          <p>Estimated sales revenue loss</p>
+        </div>
+
+      </div>
+
+      <div class="loss-kpi-card">
+
+        <div class="loss-icon blue">
+          <i data-lucide="spray-can"></i>
+        </div>
+
+        <div>
+          <span>Treatment Cost</span>
+          <h2 id="treatmentCostKpi">RM 620.00</h2>
+          <p>Current disease control expense</p>
+        </div>
+
+      </div>
+
+      <div class="loss-kpi-card">
+
+        <div class="loss-icon green">
+          <i data-lucide="shield-check"></i>
+        </div>
+
+        <div>
+          <span>Loss Prevented</span>
+          <h2 id="lossPreventedKpi">RM 1,014.00</h2>
+          <p>Estimated saving after intervention</p>
+        </div>
+
+      </div>
+
+      <div class="loss-kpi-card">
+
+        <div class="loss-icon purple">
+          <i data-lucide="activity"></i>
+        </div>
+
+        <div>
+          <span>Recovery Rate</span>
+          <h2 id="recoveryRateKpi">52%</h2>
+          <p id="recoveryStatusText">Plant condition improving</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================
+         CHARTS
+    ======================================= -->
+
+    <section class="loss-chart-grid">
+
+      <div class="loss-panel chart-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Estimated Loss Trend</h2>
+            <p>Estimated revenue loss before and after treatment.</p>
+          </div>
+
+          <select id="lossTrendPeriod">
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+
+        <div class="chart-wrapper large-chart">
+          <canvas id="lossTrendChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="loss-panel chart-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Loss by Disease</h2>
+            <p>Financial loss contribution by disease type.</p>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="diseaseLossChart"></canvas>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="loss-chart-grid second-chart-row">
+
+      <div class="loss-panel chart-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Loss by Crop</h2>
+            <p>Revenue impact across crop categories.</p>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="cropLossChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="loss-panel recovery-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Before vs After Treatment</h2>
+            <p>Compare original damage with the latest monitoring result.</p>
+          </div>
+        </div>
+
+        <div class="comparison-grid">
+
+          <article class="comparison-card before-card">
+
+            <div class="comparison-heading">
+              <i data-lucide="triangle-alert"></i>
+              <h3>Before Treatment</h3>
+            </div>
+
+            <div class="comparison-image">
+              <img
+                id="beforeTreatmentImage"
+                src="images/tomato_early_blight1.jpg"
+                alt="Plant before treatment"
+              >
+
+              <div class="comparison-box"></div>
+            </div>
+
+            <div class="comparison-values">
+              <p>
+                Affected area
+                <strong id="beforeAffectedText">25%</strong>
+              </p>
+
+              <p>
+                Estimated loss
+                <strong id="beforeLossText">RM 1,950.00</strong>
+              </p>
+            </div>
+
+          </article>
+
+          <div class="comparison-arrow">
+            <i data-lucide="arrow-right"></i>
+          </div>
+
+          <article class="comparison-card after-card">
+
+            <div class="comparison-heading">
+              <i data-lucide="circle-check"></i>
+              <h3>After Treatment</h3>
+            </div>
+
+            <div class="comparison-image">
+              <img
+                id="afterTreatmentImage"
+                src="images/tomato_leaf_spot1.jpg"
+                alt="Plant after treatment"
+              >
+            </div>
+
+            <div class="comparison-values">
+              <p>
+                Affected area
+                <strong id="afterAffectedText">12%</strong>
+              </p>
+
+              <p>
+                Estimated loss
+                <strong id="afterLossText">RM 936.00</strong>
+              </p>
+            </div>
+
+          </article>
+
+        </div>
+
+        <div class="loss-prevented-summary">
+          <div>
+            <span>Estimated Loss Prevented</span>
+            <h2 id="comparisonSavingText">RM 1,014.00</h2>
+          </div>
+
+          <div class="recovery-circle">
+            <span id="comparisonRecoveryText">52%</span>
+            <small>Recovery</small>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================
+         FARM IMPACT TABLE
+    ======================================= -->
+
+    <section class="loss-panel impact-panel">
+
+      <div class="panel-heading">
+
+        <div>
+          <h2>Farm Impact Records</h2>
+          <p>
+            Track disease damage and financial impact across crop batches.
+          </p>
+        </div>
+
+        <div class="table-actions">
+
+          <input
+            type="search"
+            id="recordSearch"
+            placeholder="Search batch or disease"
+          >
+
+          <button
+            class="btn btn-outline"
+            id="exportCsvBtn"
+            type="button"
+          >
+            <i data-lucide="download"></i>
+            Export CSV
+          </button>
+
+          <button
+            class="btn btn-primary"
+            id="addRecordBtn"
+            type="button"
+          >
+            <i data-lucide="plus"></i>
+            Add Record
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table class="impact-table">
+
+          <thead>
+            <tr>
+              <th>Plant Batch</th>
+              <th>Crop</th>
+              <th>Total Plants</th>
+              <th>Disease</th>
+              <th>Affected</th>
+              <th>Yield Loss</th>
+              <th>Revenue Loss</th>
+              <th>Treatment Cost</th>
+              <th>Recovery</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="impactTableBody"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================
+         BUSINESS INSIGHTS
+    ======================================= -->
+
+    <section class="loss-insights-grid">
+
+      <div class="loss-panel insight-panel">
+
+        <div class="insight-heading">
+          <i data-lucide="lightbulb"></i>
+
+          <div>
+            <h2>Business Impact Insight</h2>
+            <p id="businessInsightText">
+              Early treatment reduced the estimated affected area from
+              25% to 12%, preventing approximately RM 1,014.00 in revenue loss.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="loss-panel risk-panel">
+
+        <div class="risk-heading">
+          <div>
+            <span>Current Financial Risk</span>
+            <h2 id="riskLevelText">Moderate</h2>
+          </div>
+
+          <div class="risk-score" id="riskScore">
+            52
+          </div>
+        </div>
+
+        <div class="risk-meter">
+          <span id="riskMeterFill"></span>
+        </div>
+
+        <p id="riskRecommendation">
+          Continue treatment and monitor affected plants every seven days.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================
+         PAGE ACTIONS
+    ======================================= -->
+
+    <section class="loss-page-actions">
+
+      <button
+        class="btn btn-outline"
+        id="backMonitoringBtn"
+        type="button"
+      >
+        <i data-lucide="arrow-left"></i>
+        Back to Monitoring
+      </button>
+
+      <div>
+
+        <button
+          class="btn btn-outline"
+          id="printLossReportBtn"
+          type="button"
+        >
+          <i data-lucide="printer"></i>
+          Print
+        </button>
+
+        <button
+          class="btn btn-primary"
+          id="downloadLossReportBtn"
+          type="button"
+        >
+          <i data-lucide="file-down"></i>
+          Download Loss Report
+        </button>
+
+      </div>
+
+    </section>
+
+    <footer class="secure-footer">
+
+      <span>
+        <i data-lucide="shield-check"></i>
+        Financial calculations are estimates based on the information entered.
+      </span>
+
+      <b>
+        <i data-lucide="lock"></i>
+        Secure & Private
+      </b>
+
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- ======================================
+     ADD RECORD MODAL
+======================================= -->
+
+<div class="record-modal" id="recordModal">
+
+  <div class="record-modal-card">
+
+    <div class="modal-header">
+
+      <div>
+        <h2>Add Farm Loss Record</h2>
+        <p>Add another crop batch to the loss monitoring table.</p>
+      </div>
+
+      <button
+        class="modal-close"
+        id="closeRecordModal"
+        type="button"
+        aria-label="Close modal"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <form id="recordForm">
+
+      <div class="modal-form-grid">
+
+        <div class="field-group">
+          <label for="recordBatch">Plant Batch</label>
+          <input id="recordBatch" type="text" required>
+        </div>
+
+        <div class="field-group">
+          <label for="recordCrop">Crop</label>
+
+          <select id="recordCrop">
+            <option>Tomato</option>
+            <option>Potato</option>
+            <option>Apple</option>
+            <option>Corn</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="recordPlants">Total Plants</label>
+          <input id="recordPlants" type="number" min="1" required>
+        </div>
+
+        <div class="field-group">
+          <label for="recordDisease">Disease</label>
+          <input id="recordDisease" type="text" required>
+        </div>
+
+        <div class="field-group">
+          <label for="recordAffected">Affected (%)</label>
+          <input
+            id="recordAffected"
+            type="number"
+            min="0"
+            max="100"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="recordYieldLoss">Yield Loss (kg)</label>
+          <input
+            id="recordYieldLoss"
+            type="number"
+            min="0"
+            step="0.1"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="recordRevenueLoss">Revenue Loss (RM)</label>
+          <input
+            id="recordRevenueLoss"
+            type="number"
+            min="0"
+            step="0.01"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="recordTreatmentCost">Treatment Cost (RM)</label>
+          <input
+            id="recordTreatmentCost"
+            type="number"
+            min="0"
+            step="0.01"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="recordRecovery">Recovery (%)</label>
+          <input
+            id="recordRecovery"
+            type="number"
+            min="0"
+            max="100"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="recordStatus">Status</label>
+
+          <select id="recordStatus">
+            <option>Improving</option>
+            <option>Monitoring</option>
+            <option>High Risk</option>
+            <option>Recovered</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          class="btn btn-outline"
+          id="cancelRecordBtn"
+          type="button"
+        >
+          Cancel
+        </button>
+
+        <button class="btn btn-primary" type="submit">
+          Save Record
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/loss-monitoring.js"></script>
+
+</body>
+</html>

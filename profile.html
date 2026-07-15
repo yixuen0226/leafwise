@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LeafWise Profile</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/profile.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="logo-area">
+      <img src="images/logo.png" alt="LeafWise Logo">
+
+      <div>
+        <h2>LeafWise</h2>
+        <p>AI Plant Disease Diagnosis</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+
+      <a href="upload.html">
+        <i data-lucide="plus-circle"></i>
+        <span>New Diagnosis</span>
+      </a>
+
+      <a href="history.html">
+        <i data-lucide="clock"></i>
+        <span>Upload History</span>
+      </a>
+
+      <a href="#">
+        <i data-lucide="sprout"></i>
+        <span>My Plants</span>
+      </a>
+
+      <p class="nav-label">ANALYTICS</p>
+
+      <a href="dashboard.html">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="#">
+        <i data-lucide="trending-up"></i>
+        <span>Disease Trends</span>
+      </a>
+
+      <a href="loss-monitoring.html">
+        <i data-lucide="circle-dollar-sign"></i>
+        <span>Loss Monitoring</span>
+      </a>
+
+      <a href="admin-report.html">
+        <i data-lucide="file-text"></i>
+        <span>Reports</span>
+      </a>
+
+      <p class="nav-label">MANAGEMENT</p>
+
+      <a href="profile.html" class="active">
+        <i data-lucide="user"></i>
+        <span>My Profile</span>
+      </a>
+
+      <a href="settings.html">
+        <i data-lucide="settings"></i>
+        <span>Settings</span>
+      </a>
+
+      <a href="#">
+        <i data-lucide="circle-help"></i>
+        <span>Help & Support</span>
+      </a>
+
+    </nav>
+
+    <div class="help-box">
+      <div class="help-title">
+        <i data-lucide="headphones"></i>
+        <b>Need Help?</b>
+      </div>
+
+      <p>Our support team is ready to help you.</p>
+
+      <button type="button">
+        <i data-lucide="message-circle"></i>
+        Contact Support
+      </button>
+    </div>
+
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main content -->
+  <main class="main-content profile-main">
+
+    <header class="profile-header">
+
+      <div class="profile-heading">
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open menu"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div>
+          <h1>My Profile</h1>
+          <p>Manage your personal information and account preferences.</p>
+        </div>
+      </div>
+
+      <div class="profile-header-user">
+        <div class="header-avatar">YX</div>
+
+        <div>
+          <b>Yi Xuen</b>
+          <span>Farmer User</span>
+        </div>
+
+        <i data-lucide="chevron-down"></i>
+      </div>
+
+    </header>
+
+    <section class="profile-layout">
+
+      <!-- Left column -->
+      <aside class="profile-left-column">
+
+        <article class="profile-panel identity-card">
+
+          <div class="profile-photo-wrapper">
+            <img
+              src="images/profile.png"
+              alt="User profile picture"
+              class="large-profile"
+              id="profilePreview"
+            >
+
+            <button
+              class="edit-photo-button"
+              id="changePhotoBtn"
+              type="button"
+              aria-label="Change profile photo"
+            >
+              <i data-lucide="camera"></i>
+            </button>
+
+            <input
+              type="file"
+              id="profileImageInput"
+              accept="image/*"
+              hidden
+            >
+          </div>
+
+          <h2 id="displayName">Yi Xuen</h2>
+          <p class="profile-role">Farmer User</p>
+          <p class="profile-email" id="displayEmail">
+            yixuen0226@gmail.com
+          </p>
+
+          <span class="account-badge">
+            <i data-lucide="badge-check"></i>
+            Active Account
+          </span>
+
+          <div class="profile-stats">
+
+            <div>
+              <strong>24</strong>
+              <span>Diagnoses</span>
+            </div>
+
+            <div>
+              <strong>8</strong>
+              <span>Healthy</span>
+            </div>
+
+            <div>
+              <strong>6</strong>
+              <span>Reports</span>
+            </div>
+
+          </div>
+
+        </article>
+
+        <article class="profile-panel account-summary">
+
+          <h3>Account Summary</h3>
+
+          <div class="summary-row">
+            <div class="summary-icon">
+              <i data-lucide="calendar-days"></i>
+            </div>
+
+            <div>
+              <span>Member Since</span>
+              <b>January 2025</b>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary-icon">
+              <i data-lucide="shield-check"></i>
+            </div>
+
+            <div>
+              <span>Account Status</span>
+              <b class="green-text">Verified</b>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary-icon">
+              <i data-lucide="clock-3"></i>
+            </div>
+
+            <div>
+              <span>Last Login</span>
+              <b>Today, 8:30 AM</b>
+            </div>
+          </div>
+
+        </article>
+
+      </aside>
+
+      <!-- Right column -->
+      <section class="profile-right-column">
+
+        <article class="profile-panel information-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>Personal Information</h2>
+              <p>Update your contact and personal details.</p>
+            </div>
+
+            <span class="edit-status">
+              <i data-lucide="pencil"></i>
+              Editable
+            </span>
+          </div>
+
+          <form id="profileForm">
+
+            <div class="profile-form-grid">
+
+              <div class="profile-form-group">
+                <label for="fullName">Full Name</label>
+
+                <div class="profile-input">
+                  <i data-lucide="user"></i>
+
+                  <input
+                    type="text"
+                    id="fullName"
+                    value="Yi Xuen"
+                    required
+                  >
+                </div>
+              </div>
+
+              <div class="profile-form-group">
+                <label for="email">Email Address</label>
+
+                <div class="profile-input">
+                  <i data-lucide="mail"></i>
+
+                  <input
+                    type="email"
+                    id="email"
+                    value="yixuen0226@gmail.com"
+                    required
+                  >
+                </div>
+              </div>
+
+              <div class="profile-form-group">
+                <label for="phone">Phone Number</label>
+
+                <div class="profile-input">
+                  <i data-lucide="phone"></i>
+
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="+60 12-345 6789"
+                  >
+                </div>
+              </div>
+
+              <div class="profile-form-group">
+                <label for="country">Country</label>
+
+                <div class="profile-input">
+                  <i data-lucide="map-pin"></i>
+
+                  <select id="country">
+                    <option value="Malaysia" selected>Malaysia</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Thailand">Thailand</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="profile-form-group">
+                <label for="occupation">Occupation</label>
+
+                <div class="profile-input">
+                  <i data-lucide="briefcase-business"></i>
+
+                  <input
+                    type="text"
+                    id="occupation"
+                    value="Farmer"
+                  >
+                </div>
+              </div>
+
+              <div class="profile-form-group">
+                <label for="farmName">Farm or Organisation</label>
+
+                <div class="profile-input">
+                  <i data-lucide="warehouse"></i>
+
+                  <input
+                    type="text"
+                    id="farmName"
+                    placeholder="Enter farm name"
+                  >
+                </div>
+              </div>
+
+              <div class="profile-form-group full-width">
+                <label for="bio">Profile Description</label>
+
+                <textarea
+                  id="bio"
+                  placeholder="Write a short description about yourself or your farm."
+                ></textarea>
+              </div>
+
+            </div>
+
+            <div class="profile-form-actions">
+
+              <button
+                class="profile-cancel-button"
+                id="cancelProfileBtn"
+                type="button"
+              >
+                Cancel
+              </button>
+
+              <button class="profile-save-button" type="submit">
+                <i data-lucide="save"></i>
+                Save Changes
+              </button>
+
+            </div>
+
+          </form>
+
+        </article>
+
+        <div class="profile-lower-grid">
+
+          <article class="profile-panel security-card">
+
+            <div class="section-heading">
+              <div>
+                <h2>Account Security</h2>
+                <p>Manage your password and account protection.</p>
+              </div>
+
+              <i data-lucide="shield-check" class="section-icon"></i>
+            </div>
+
+            <div class="security-row">
+              <div>
+                <b>Password</b>
+                <span>Last changed 30 days ago</span>
+              </div>
+
+              <button type="button">Change</button>
+            </div>
+
+            <div class="security-row">
+              <div>
+                <b>Two-Factor Authentication</b>
+                <span>Add additional account protection</span>
+              </div>
+
+              <label class="toggle">
+                <input type="checkbox" id="twoFactorToggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="security-row">
+              <div>
+                <b>Login Notifications</b>
+                <span>Receive alerts for new logins</span>
+              </div>
+
+              <label class="toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+          </article>
+
+          <article class="profile-panel activity-card">
+
+            <div class="section-heading">
+              <div>
+                <h2>Recent Activity</h2>
+                <p>Your latest actions in LeafWise.</p>
+              </div>
+
+              <i data-lucide="activity" class="section-icon"></i>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i data-lucide="scan-line"></i>
+              </div>
+
+              <div>
+                <b>Plant diagnosis completed</b>
+                <span>Tomato Early Blight · 10 minutes ago</span>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i data-lucide="file-down"></i>
+              </div>
+
+              <div>
+                <b>Report downloaded</b>
+                <span>Diagnosis report · Yesterday</span>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i data-lucide="circle-dollar-sign"></i>
+              </div>
+
+              <div>
+                <b>Loss monitoring updated</b>
+                <span>Tomato Batch A01 · 2 days ago</span>
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

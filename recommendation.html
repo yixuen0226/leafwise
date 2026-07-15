@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeafWise Recommendation</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/recommendation.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <img src="images/logo.png" alt="LeafWise Logo">
+      <div>
+        <h2>LeafWise</h2>
+        <p>AI Plant Disease Diagnosis</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="upload.html" class="active"><i data-lucide="upload"></i> New Diagnosis</a>
+      <a href="history.html"><i data-lucide="clock"></i> Upload History</a>
+      <a href="#"><i data-lucide="sprout"></i> My Plants</a>
+
+      <p class="nav-label">ANALYTICS</p>
+
+<a href="dashboard.html">
+  <i data-lucide="layout-dashboard"></i>
+  <span>Dashboard</span>
+</a>
+
+<a href="#">
+  <i data-lucide="trending-up"></i>
+  <span>Disease Trends</span>
+</a>
+
+<a href="loss-monitoring.html">
+  <i data-lucide="circle-dollar-sign"></i>
+  <span>Loss Monitoring</span>
+</a>
+
+<a href="admin-report.html">
+  <i data-lucide="file-text"></i>
+  <span>Reports</span>
+</a>
+
+      <p class="nav-label">MANAGEMENT</p>
+      <a href="profile.html"><i data-lucide="user"></i> My Profile</a>
+      <a href="settings.html"><i data-lucide="settings"></i> Settings</a>
+      <a href="#"><i data-lucide="help-circle"></i> Help & Support</a>
+    </nav>
+
+    <div class="help-box">
+      <b>Need Help?</b>
+      <p>Our support team is ready to help you.</p>
+      <button type="button">Contact Support</button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <header class="top-header">
+      <div class="page-title">
+        <h1><i data-lucide="leaf"></i> New Diagnosis</h1>
+      </div>
+
+      <div class="top-user">
+        <i data-lucide="bell"></i>
+        <span class="notify">3</span>
+        <div class="avatar">👨🏽‍🌾</div>
+        <div>
+          <b>Farmer User</b>
+          <p>Premium Member</p>
+        </div>
+        <i data-lucide="chevron-down"></i>
+      </div>
+    </header>
+
+    <div class="progress-line">
+      <div class="progress-item done"><span>✓</span><p>Upload</p></div>
+      <div class="progress-item done"><span>✓</span><p>AI Analysis</p></div>
+      <div class="progress-item done"><span>✓</span><p>Disease Detection</p></div>
+      <div class="progress-item active"><span>4</span><p>Recommendation</p></div>
+      <div class="progress-item"><span>5</span><p>Report</p></div>
+    </div>
+
+    <section class="recommendation-wrapper">
+
+      <div class="recommendation-header">
+        <h2>Recommendations & Management Plan</h2>
+        <p>Actionable solutions based on detected diseases to help protect your crop and improve yield.</p>
+      </div>
+
+      <section class="treatment-grid">
+
+        <div class="treatment-panel">
+          <div class="panel-title">
+            <i data-lucide="spray-can"></i>
+            <h3>Direct Intervention<br><span>(Chemical Control)</span></h3>
+          </div>
+
+          <div class="recommend-content">
+            <p><b>Treatment:</b> <span id="chemicalTreatment">Fungicide treatment</span></p>
+            <p><b>Active Ingredient:</b> <span id="chemicalIngredient">Chlorothalonil 75% WP</span></p>
+            <p><b>Dose:</b> <span id="chemicalDose">2.0 - 2.5 g per liter of water</span></p>
+          </div>
+
+          <div class="tip-box">
+            <i data-lucide="lightbulb"></i>
+            <p>Tip: Ensure thorough coverage of both leaf surfaces.</p>
+          </div>
+        </div>
+
+        <div class="treatment-panel">
+          <div class="panel-title">
+            <i data-lucide="sprout"></i>
+            <h3>Cultural Practices</h3>
+          </div>
+
+          <ul id="culturalList"></ul>
+
+          <div class="tip-box">
+            <i data-lucide="lightbulb"></i>
+            <p>Tip: Maintain field hygiene for long-term control.</p>
+          </div>
+        </div>
+
+        <div class="treatment-panel">
+          <div class="panel-title">
+            <i data-lucide="shield-check"></i>
+            <h3>Environmental &<br>Nutritional Control</h3>
+          </div>
+
+          <ul id="environmentalList"></ul>
+
+          <div class="tip-box">
+            <i data-lucide="lightbulb"></i>
+            <p>Tip: Healthy plants are more resistant to diseases.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="lower-grid">
+
+        <div class="summary-panel">
+          <h3>Detected Leaves Summary (<span id="leafCount">3</span>/10) <i data-lucide="info"></i></h3>
+
+          <div class="leaf-summary-row" id="leafSummaryRow"></div>
+
+          <div class="legend-row">
+            <span><b class="red-dot"></b> Early Blight (Alternaria solani)</span>
+            <span><b class="orange-dot"></b> Septoria Leaf Spot</span>
+          </div>
+        </div>
+
+        <div class="why-panel">
+          <h3>Why These Recommendations?</h3>
+          <p id="reasonText">
+            These actions are based on AI analysis of your leaf images and proven best practices in plant disease management.
+          </p>
+
+          <div class="why-icons">
+            <div><i data-lucide="shield-check"></i><b>Protect<br>your crop</b></div>
+            <div><i data-lucide="trending-up"></i><b>Improve<br>yield</b></div>
+            <div><i data-lucide="circle-dollar-sign"></i><b>Reduce<br>losses</b></div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="next-step">
+        <div>
+          <i data-lucide="info"></i>
+          <p>
+            <b>Next Step:</b> Monitor your plants regularly and follow the recommended actions.
+            <br>You can download the full report to view detailed analysis and guidance.
+          </p>
+        </div>
+
+        <button class="btn btn-primary" id="reportBtn">
+          <i data-lucide="file-text"></i>
+          Generate Report
+        </button>
+      </section>
+
+    </section>
+
+    <section class="business-box">
+      <div class="business-grid">
+        <div><i data-lucide="timer"></i><b>Faster Diagnosis</b><p>AI-powered accuracy</p></div>
+        <div><i data-lucide="globe"></i><b>Anywhere Access</b><p>Use on any device</p></div>
+        <div><i data-lucide="spray-can"></i><b>Actionable Guidance</b><p>Easy to follow steps</p></div>
+        <div><i data-lucide="bar-chart-3"></i><b>Smart Insights</b><p>Data-driven recommendations</p></div>
+        <div><i data-lucide="shield-check"></i><b>Reduced Losses</b><p>Save time and money</p></div>
+        <div><i data-lucide="brain-circuit"></i><b>Better Decisions</b><p>Healthier crops</p></div>
+      </div>
+    </section>
+
+    <footer class="secure-footer">
+      <span><i data-lucide="shield-check"></i> Your data is secure with us. We do not share your data with third parties.</span>
+      <b><i data-lucide="lock"></i> Secure & Private</b>
+    </footer>
+
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/recommendation-data.js"></script>
+<script src="js/recommendation.js"></script>
+</body>
+</html>
